@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steigerwald Research</title>
+  <meta name="description" content="Independent research on equities, macroeconomics, and geopolitics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-deep: #0f3b33;
+      --forest: #1c4b3f;
+      --forest-soft: #2d5e51;
+      --mist: #edf0e8;
+      --stone: #d9dccf;
+      --ink: #18312b;
+      --gold: #b4975a;
+      --white: #ffffff;
+      --max: 1180px;
+      --shadow: 0 18px 40px rgba(16, 38, 32, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f7f8f3 0%, #eef1e8 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(12, 44, 38, 0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 36px;
+      flex: 0 0 auto;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      line-height: 0.95;
+      letter-spacing: 0.2px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 28px;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.96rem;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(8, 32, 27, 0.92) 0%, rgba(8, 32, 27, 0.85) 35%, rgba(8, 32, 27, 0.6) 70%, rgba(8, 32, 27, 0.95) 100%),
+        url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1800&q=80') center/cover;
+      color: var(--white);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 140px;
+      background: linear-gradient(180deg, rgba(247,248,243,0) 0%, rgba(247,248,243,1) 95%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      min-height: 80vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      padding: 72px 0 120px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin: 0;
+      line-height: 0.96;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 7vw, 5.9rem);
+      max-width: 14ch;
+      margin-bottom: 20px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 52ch;
+      color: rgba(255,255,255,0.82);
+      margin: 0 0 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      background: var(--mist);
+      color: var(--forest-deep);
+      border: 1px solid rgba(180,151,90,0.4);
+    }
+
+    .button-secondary {
+      border-color: rgba(255,255,255,0.26);
+      color: var(--white);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .button:hover { transform: translateY(-1px); }
+
+    .hero-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      justify-self: end;
+      max-width: 420px;
+    }
+
+    .report-cover {
+      background: linear-gradient(180deg, #f8f7f1 0%, #ecefe4 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.18);
+    }
+
+    .cover-top {
+      background: linear-gradient(180deg, #123e35, #0f3b33);
+      color: var(--white);
+      padding: 24px;
+      border-bottom: 2px solid rgba(180,151,90,0.85);
+    }
+
+    .logo-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cover-title {
+      font-size: 1.5rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .cover-image {
+      height: 180px;
+      background:
+        linear-gradient(180deg, rgba(237,240,232,0.06), rgba(237,240,232,0.5)),
+        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80') center/cover;
+    }
+
+    .cover-body {
+      padding: 24px;
+      color: var(--forest-deep);
+    }
+
+    .cover-body h3 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .meta {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.77rem;
+      color: var(--forest-soft);
+    }
+
+    section {
+      padding: 84px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      color: var(--forest-deep);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      max-width: 58ch;
+      margin: 0;
+      color: #445a53;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(15,59,51,0.08);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(16, 38, 32, 0.06);
+    }
+
+    .card h3 {
+      font-size: 2rem;
+      color: var(--forest-deep);
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      color: #4a5e58;
+    }
+
+    .accent-line {
+      width: 64px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 0 18px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .sample-report {
+      background: linear-gradient(180deg, #103b33 0%, #0d312a 100%);
+      color: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .sample-report .top {
+      padding: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .sample-report .body {
+      padding: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.06));
+    }
+
+    .sample-report h3 {
+      color: var(--white);
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .sample-report ul {
+      padding-left: 18px;
+      margin: 10px 0 0;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .contact {
+      background: linear-gradient(180deg, rgba(15,59,51,0.05) 0%, rgba(15,59,51,0.12) 100%);
+      border-top: 1px solid rgba(15,59,51,0.08);
+      border-bottom: 1px solid rgba(15,59,51,0.08);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(15,59,51,0.08);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      color: #425752;
+    }
+
+    footer {
+      padding: 26px 0 42px;
+      color: #4f635d;
+      font-size: 0.94rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(15,59,51,0.1);
+      padding-top: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner,
+      .grid-3,
+      .split,
+      .contact-box,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        justify-self: start;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu { display: none; }
+      .brand-name { font-size: 1.6rem; }
+      h1 { max-width: 9ch; }
+      section { padding: 70px 0; }
+      .hero-inner { min-height: auto; padding-top: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <a class="brand" href="#top" aria-label="Steigerwald Research home">
+          <svg class="brand-mark" viewBox="0 0 140 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 70C18 68 31 66 45 66C59 66 74 69 89 69C104 69 119 66 134 61" stroke="#EDEFE7" stroke-width="4" stroke-linecap="round"/>
+            <path d="M8 78C24 75 44 76 60 78C79 81 97 80 133 75" stroke="#B4975A" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+            <g stroke="#EDEFE7" stroke-width="4" stroke-linecap="round">
+              <path d="M28 66V43"/><path d="M28 43C21 45 18 52 18 57C23 54 26 53 28 43Z"/><path d="M28 43C34 46 37 53 38 58C33 55 31 53 28 43Z"/>
+              <path d="M52 66V31"/><path d="M52 31C42 35 37 45 36 53C44 50 49 47 52 31Z"/><path d="M52 31C62 35 67 45 68 53C60 50 56 47 52 31Z"/>
+              <path d="M74 66V24"/><path d="M74 24C61 29 54 42 53 54C63 51 70 46 74 24Z"/><path d="M74 24C87 29 94 42 95 54C85 51 79 46 74 24Z"/>
+              <path d="M98 66V34"/><path d="M98 34C89 37 84 46 83 53C90 50 94 47 98 34Z"/><path d="M98 34C107 37 112 46 113 53C106 50 102 47 98 34Z"/>
+              <path d="M121 66V46"/><path d="M121 46C115 48 111 54 111 59C116 57 119 55 121 46Z"/><path d="M121 46C127 48 130 54 131 59C126 57 124 55 121 46Z"/>
+            </g>
+          </svg>
+          <div class="brand-name">Steigerwald Research</div>
+        </a>
+        <div class="menu">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#reports">Reports</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">Independent financial research</div>
+        <h1>Clear thinking, rooted in depth.</h1>
+        <p>
+          Steigerwald Research publishes focused work on equities, macroeconomics, and geopolitics—designed for investors,
+          academics, and institutions that value signal over noise.
+        </p>
+        <div class="cta-row">
+          <a class="button button-primary" href="#reports">View Research</a>
+          <a class="button button-secondary" href="#contact">Request Coverage</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="report-cover" aria-label="Sample Steigerwald Research report cover">
+          <div class="cover-top">
+            <div class="logo-line">
+              <svg width="48" height="30" viewBox="0 0 140 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 70C18 68 31 66 45 66C59 66 74 69 89 69C104 69 119 66 134 61" stroke="#EDEFE7" stroke-width="4" stroke-linecap="round"/>
+                <path d="M8 78C24 75 44 76 60 78C79 81 97 80 133 75" stroke="#B4975A" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+                <g stroke="#EDEFE7" stroke-width="4" stroke-linecap="round">
+                  <path d="M28 66V43"/><path d="M28 43C21 45 18 52 18 57C23 54 26 53 28 43Z"/><path d="M28 43C34 46 37 53 38 58C33 55 31 53 28 43Z"/>
+                  <path d="M52 66V31"/><path d="M52 31C42 35 37 45 36 53C44 50 49 47 52 31Z"/><path d="M52 31C62 35 67 45 68 53C60 50 56 47 52 31Z"/>
+                  <path d="M74 66V24"/><path d="M74 24C61 29 54 42 53 54C63 51 70 46 74 24Z"/><path d="M74 24C87 29 94 42 95 54C85 51 79 46 74 24Z"/>
+                  <path d="M98 66V34"/><path d="M98 34C89 37 84 46 83 53C90 50 94 47 98 34Z"/><path d="M98 34C107 37 112 46 113 53C106 50 102 47 98 34Z"/>
+                  <path d="M121 66V46"/><path d="M121 46C115 48 111 54 111 59C116 57 119 55 121 46Z"/><path d="M121 46C127 48 130 54 131 59C126 57 124 55 121 46Z"/>
+                </g>
+              </svg>
+              <div class="cover-title">Steigerwald Research</div>
+            </div>
+            <div class="meta">Quarterly outlook • Q2 2026</div>
+          </div>
+          <div class="cover-image"></div>
+          <div class="cover-body">
+            <h3>Europe, rates, and industrial resilience</h3>
+            <div class="meta">Equity research • macroeconomics • geopolitics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>About the publication</h2>
+          <p>
+            Inspired by the quiet strength of the Steigerwald region, the brand balances seriousness and restraint with a strong sense of place.
+            The visual language is calm, premium, and deliberately understated.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3>Equity Research</h3>
+          <p>High-conviction company analysis, business model evaluation, and long-form investment notes.</p>
+        </div>
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3>Macroeconomics</h3>
+          <p>Interpretation of rates, inflation, trade, and policy trends with portfolio relevance.</p>
+        </div>
+        <div class="card">
+          <div class="accent-line"></div>
+          <h3>Geopolitics</h3>
+          <p>Focused assessments of political and strategic shifts that shape markets and capital allocation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="container split">
+      <div class="card">
+        <div class="section-head" style="margin-bottom:14px; grid-template-columns:1fr;">
+          <div>
+            <h2 style="font-size:3rem;">Research approach</h2>
+          </div>
+        </div>
+        <p>
+          Steigerwald Research is positioned as an independent publication for readers who want disciplined synthesis rather than overproduced market commentary.
+        </p>
+        <ul>
+          <li>Long-horizon thinking with practical investment relevance</li>
+          <li>Primary emphasis on clarity, judgment, and original framing</li>
+          <li>Designed for investors, academics, and institutional readers</li>
+        </ul>
+      </div>
+
+      <div class="sample-report">
+        <div class="top">
+          <div class="meta" style="color: rgba(255,255,255,0.7);">Featured note</div>
+          <h3>Market Insights & Strategy Report</h3>
+          <p style="margin: 0; color: rgba(255,255,255,0.84);">A clean modular block you can reuse for featured reports, subscriptions, or lead magnets.</p>
+        </div>
+        <div class="body">
+          <div class="meta" style="color: rgba(255,255,255,0.72);">Inside this issue</div>
+          <ul>
+            <li>European industrial positioning under higher-for-longer rates</li>
+            <li>Sector-level implications of fiscal divergence</li>
+            <li>Geopolitical risk scenarios to monitor</li>
+          </ul>
+          <div class="cta-row" style="margin-top: 22px;">
+            <a class="button button-primary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reports">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Latest reports</h2>
+          <p>Use these cards for report downloads, article summaries, or gated research previews.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="meta">Q2 2026</div>
+          <h3>European cyclicals</h3>
+          <p>Valuation discipline, earnings quality, and exposure to policy support.</p>
+        </article>
+        <article class="card">
+          <div class="meta">April 2026</div>
+          <h3>Rates and capital intensity</h3>
+          <p>How a changed cost of capital is reshaping durable competitive advantage.</p>
+        </article>
+        <article class="card">
+          <div class="meta">Special Note</div>
+          <h3>Strategic risk monitor</h3>
+          <p>A structured framework for turning geopolitical developments into investable scenarios.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <h2 style="font-size:3.2rem; color: var(--forest-deep); margin-bottom: 12px;">Contact</h2>
+          <p style="margin-top:0; color:#455a54; max-width:55ch;">
+            Ready for launch with your email, social links, and report downloads. You can keep this as a simple brochure site or expand it later with a newsletter and archive.
+          </p>
+        </div>
+        <div class="contact-list">
+          <div><strong>Email</strong><br>hello@steigerwaldresearch.com</div>
+          <div><strong>Research Areas</strong><br>Equities · Macroeconomics · Geopolitics</div>
+          <div><strong>Based in</strong><br>Germany</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Steigerwald Research</div>
+      <div>Independent research for thoughtful capital</div>
+    </div>
+  </footer>
+</body>
+</html>
